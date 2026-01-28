@@ -1,0 +1,503 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+html {
+    height: 100%;
+    background: linear-gradient(to bottom, #ffb6f9, #8c52ff, #12002b);
+}
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+
+    
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+
+/* Fondo fijo */
+.fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    /* ✅ Esto arregla el espacio rosado en celular */
+   height: 100vh;   /* fallback */
+    height: 100dvh;  /* moderno */
+
+    z-index: -10;
+    pointer-events: none;
+       background: radial-gradient(circle at top, #ff9ad5, #3b0066, #000);
+}
+
+
+
+/* Contenedor */
+.contenedor {
+    width: 92%;
+    max-width: 900px;
+    margin: auto;
+
+    padding-top: 80px;
+    padding-bottom: 200px;
+
+    min-height: 100vh;
+    text-align: center;
+
+    position: relative;
+    z-index: 10;
+}
+
+.titulo {
+    font-size: 2.3rem;
+    margin-bottom: 40px;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+}
+
+/* Tarjetas */
+.tarjeta {
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto;
+
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 25px;
+    padding: 40px; /* más largas */
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+
+    backdrop-filter: blur(10px);
+    transition: 0.3s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 0 35px rgba(255, 255, 255, 0.5);
+}
+body {
+    position: relative;
+}
+
+.contenedor {
+    padding-bottom: 200px; /* extra espacio */
+}
+/* ============================= */
+/* ESTRELLA */
+/* ============================= */
+.fondo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        radial-gradient(#ffffff 2px, transparent 2px),
+        radial-gradient(#fff9c4 3px, transparent 3px),
+        radial-gradient(#ffffff 1.5px, transparent 1.5px);
+
+    background-size:
+        120px 120px,
+        200px 200px,
+        80px 80px;
+
+    background-position:
+        0 0,
+        50px 100px,
+        90px 40px;
+
+    opacity: 1;
+
+    filter: drop-shadow(0 0 8px white);
+
+    animation: estrellasMove 25s linear infinite;
+}
+
+@keyframes estrellasMove {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-250px);
+    }
+}
+.mini-estrella {
+    position: fixed; /* 🔥 no absolute */
+    font-size: 22px;
+    color: #fff8b0;
+
+    text-shadow: 0 0 18px white;
+
+    pointer-events: none;
+
+    z-index: 99999; /* 🔥 encima de todo */
+
+    animation: explotar 1.2s ease-out forwards;
+}
+#capa-estrellas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999999;
+}
+
+
+
+
+/* ============================= */
+/* 📱 RESPONSIVE PARA CELULAR */
+/* ============================= */
+
+@media (max-width: 768px) {
+
+    .titulo {
+        font-size: 1.7rem;
+        margin-bottom: 25px;
+    }
+
+    .tarjeta {
+        padding: 20px;
+        margin: 18px 0;
+    }
+
+    .planeta1 {
+        width: 60px;
+        height: 60px;
+    }
+
+    .planeta2 {
+        width: 45px;
+        height: 45px;
+    }
+
+    .saturno {
+        width: 75px;
+        height: 75px;
+    }
+
+    .saturno::before {
+        width: 110px;
+        height: 40px;
+        left: -18px;
+        top: 18px;
+    }
+
+    .cometa {
+        width: 100px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .contenedor {
+        padding-top: 60px;
+        padding-bottom: 100px;
+    }
+
+    .tarjeta {
+        padding: 22px;
+        margin: 20px 0;
+    }
+
+    .titulo {
+        font-size: 1.7rem;
+    }
+}
+* {
+    box-sizing: border-box;
+}
+body::after {
+    content: "";
+    display: block;
+    height: 1px;
+}
+/* ============================= */
+/* 🌸 TARJETA PRINCIPAL ESPECIAL */
+/* ============================= */
+#tarjetaRedes {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.8s ease;
+    pointer-events: none;
+}
+
+#tarjetaRedes.mostrar {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+
+.tarjeta-principal {
+    position: relative;
+    padding: 45px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 0 35px rgba(255, 255, 255, 0.25);
+    overflow: hidden;
+}
+
+/* Brillitos decorativos dentro */
+.tarjeta-principal::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(255,255,255,0.6), transparent 70%);
+    border-radius: 50%;
+}
+
+.tarjeta-principal::after {
+    content: "✨";
+    position: absolute;
+    bottom: 20px;
+    left: 25px;
+    font-size: 2.2rem;
+    opacity: 0.4;
+}
+
+/* Título bonito */
+.titulo-tarjeta {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+/* Texto acomodado */
+.descripcion {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    opacity: 0.95;
+}
+
+/* Nombre destacado */
+.destacado {
+    font-weight: bold;
+    color: #ffe6ff;
+    text-shadow: 0 0 8px rgba(255, 200, 255, 0.8);
+}
+
+/* Botón cute */
+.boton-cute {
+    margin-top: 25px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+
+    background: linear-gradient(to right, #ffb6f9, #ffe29a);
+    color: #2b003d;
+
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    transition: 0.3s ease;
+}
+
+/* Hover mágico */
+.boton-cute:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 35px rgba(255, 255, 255, 0.7);
+}
+@media (max-width: 768px) {
+
+    .tarjeta-principal {
+        padding: 25px;
+    }
+
+    .titulo-tarjeta {
+        font-size: 1.5rem;
+    }
+
+    .descripcion {
+        font-size: 0.95rem;
+    }
+
+    .boton-cute {
+        width: 100%;
+    }
+}
+/* ============================= */
+/* ✨ ESTRELLITAS AL CLICK */
+/* ============================= */
+
+.mini-estrella {
+    position: absolute;
+    font-size: 18px; /* ⭐ tamaño visible */
+    color: #fff6a5;  /* amarillo brillante */
+    pointer-events: none;
+
+    text-shadow: 0 0 12px rgba(255, 255, 200, 1);
+
+    animation: explotar 1s ease-out forwards;
+}
+
+@keyframes explotar {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--dx), var(--dy)) scale(0.2);
+        opacity: 0;
+    }
+}
+
+/* ============================= */
+/* 📱REDESS */
+/* ============================= */
+.redes h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.subtexto {
+    font-size: 1rem;
+    opacity: 0.85;
+    margin-bottom: 25px;
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.social-btn {
+    display: block;
+    padding: 14px;
+    border-radius: 18px;
+
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-decoration: none;
+
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+
+    transition: 0.3s ease;
+}
+
+.social-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+}
+.tiktok:hover {
+    background: rgba(255, 0, 80, 0.25);
+}
+
+.roblox:hover {
+    background: rgba(200, 200, 200, 0.25);
+}
+
+.insta:hover {
+    background: rgba(255, 120, 200, 0.25);
+}
+
+.discord:hover {
+    background: rgba(120, 100, 255, 0.25);
+}
+@media (min-width: 768px) {
+    .social-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .social-btn {
+        width: 45%;
+        text-align: center;
+    }
+}
+.titulo-magico {
+    font-size: 2.1rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+
+    background: linear-gradient(to right, #fff, #ffd6ff, #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: brillo 3s infinite;
+}
+
+@keyframes brillo {
+    0% { filter: drop-shadow(0 0 5px white); }
+    50% { filter: drop-shadow(0 0 15px #fff6ff); }
+    100% { filter: drop-shadow(0 0 5px white); }
+}
+
+.frase {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.frase span {
+    color: #fff8b0;
+    font-weight: bold;
+}
+.flecha {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+
+    animation: bounce 1.4s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+.social-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.social-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    transition: 0.4s;
+}
+
+.social-btn:hover::after {
+    left: 0;
+}
+
+/* ============================= */
+/* 🌟 Tarjeta redes oculta */
+/* ============================= */
+
+.redes {
+    opacity: 0;
+    transform: translateY(40px);
+    pointer-events: none;
+    transition: all 0.8s ease;
+}
+
+/* Cuando se activa */
+.redes.mostrar {
+    opacity: 1;
+    transform: translateY(0px);
+    pointer-events: auto;
+}

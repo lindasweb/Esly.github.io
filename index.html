@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 𓆩༺ᖾ𝙻𝚒𝚊𝚖ᖽ༻𓆪
+    </title>
+
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+
+    <!-- Fondo mágico -->
+    <div class="fondo">
+
+
+
+
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="contenedor">
+
+
+
+        <!-- ⭐ TARJETA PRINCIPAL (especial) -->
+        <div class="tarjeta tarjeta-principal">
+
+            <h2 class="titulo-tarjeta">
+                ༻ੈ✩‧₊˚ Bienvenid@ a mi universo 🌙
+            </h2>
+
+             <span class="destacado">¡Hola! Soy Esly</span> 💗  
+    creadora de contenido y jugadora de Roblox,
+    especialmente de experiencias de terror. 👻✨  
+    <br><br>
+
+    Aquí vas a encontrar un espacio mágico donde comparto
+    mis aventuras, mis juegos favoritos y momentos divertidos
+    con una comunidad increíble. 🌙🎮  
+    <br><br>
+
+    Si te gusta Roblox, el terror, el arte o simplemente
+    quieres acompañarme en este viaje lleno de estrellas,
+    estás en el lugar correcto. ⭐🎨  
+    <br><br>
+
+            <button class="boton-cute" id="btnEstrellas">
+                🌟 Únete a la aventura
+            </button>
+
+        </div>
+
+        <div class="tarjeta redes" id="tarjetaRedes">
+            <div class="intro-redes">
+                <h2 class="titulo-magico">🌙 Conectemos en mi galaxia</h2>
+
+                <p class="frase">
+                    Si te gusta Roblox, el terror cute o dibujar estrellas conmigo…
+                    <br>
+                    <span>elige tu portal favorito ✨</span>
+                </p>
+
+                <div class="flecha">⬇️</div>
+            </div>
+
+
+            <h2>🌙 Mis Redes Espaciales</h2>
+            <p class="subtexto">
+                Puedes encontrarme aquí y unirte a mi aventura ✨
+            </p>
+
+            <div class="social-links">
+
+                <a href="https://www.tiktok.com/@esly_kelly?_r=1&_t=ZS-92cG4RoQnYa" target="_blank"
+                    class="social-btn tiktok">
+                    🎵 TikTok
+                </a>
+
+                <a href="https://www.roblox.com/es/users/1152490827/profile" target="_blank" class="social-btn roblox">
+                    🎮 Roblox
+                </a>
+
+                <a href="https://www.instagram.com/esly_kelly?igsh=cGpiNWw3cmlld3hn&utm_source=qr" target="_blank"
+                    class="social-btn insta">
+                    📸 Instagram
+                </a>
+
+                <a href="https://discord.gg/GVmWzjpcj7" target="_blank" class="social-btn discord">
+                    💜 Discord
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div id="capa-estrellas"></div>
+
+</body>
+
+<script>
+const boton = document.getElementById("btnEstrellas");
+const redes = document.getElementById("tarjetaRedes");
+
+boton.addEventListener("click", (e) => {
+
+    // 🌟 EFECTO ESTRELLITAS
+    for (let i = 0; i < 25; i++) {
+
+        let estrella = document.createElement("span");
+        estrella.classList.add("mini-estrella");
+
+        const formas = ["✦", "✧", "★", "✨"];
+        estrella.innerHTML = formas[Math.floor(Math.random() * formas.length)];
+
+        estrella.style.left = e.clientX + "px";
+        estrella.style.top = e.clientY + "px";
+
+        estrella.style.setProperty("--dx", (Math.random() * 200 - 100) + "px");
+        estrella.style.setProperty("--dy", (Math.random() * -200) + "px");
+
+        document.body.appendChild(estrella);
+
+        setTimeout(() => {
+            estrella.remove();
+        }, 1000);
+    }
+
+    // ⭐ MOSTRAR TARJETA REDES
+    redes.classList.add("mostrar");
+
+    // ⬇ BAJAR SUAVE HACIA ELLA
+    redes.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+});
+</script>
+
+
+</html>
